@@ -2,31 +2,27 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <script src="https://jsdelivr.net"></script>
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      "autoplay": "on",
+      "unmuteOverlay": "hidden",
+      "splashScreen": false
+    };
+  </script>
+  <script src="https://unpkg.com"></script>
 </head>
 <body style="margin:0; padding:0; overflow:hidden; background:transparent;">
   <div id="player" style="width:900px; height:461px;"></div>
 
   <script>
-    window.addEventListener("DOMContentLoaded", () => {
-      if (!window.RufflePlayer) {
-        document.body.innerHTML = "Ruffle failed to load from CDN.";
-        return;
-      }
+    window.addEventListener("load", () => {
       const ruffle = window.RufflePlayer.newest();
       const player = ruffle.createPlayer();
       player.style.width = "900px";
       player.style.height = "461px";
       document.getElementById("player").appendChild(player);
-      
-      // Make sure this filename matches your exact .swf file on GitHub!
-      player.load({
-        url: "simps_header.swf",
-        autoplay: "on",
-        unmuteOverlay: "hidden",
-        splashScreen: false,
-        wmode: "transparent"
-      });
+      player.load("simps_header.swf");
     });
   </script>
 </body>
