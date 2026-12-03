@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
   <script>
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
-      "publicPath": "https://unpkg.com",
       "autoplay": "on",
       "unmuteOverlay": "hidden",
       "splashScreen": false
@@ -14,16 +12,8 @@
   <script src="https://unpkg.com"></script>
 </head>
 <body style="margin:0; padding:0; overflow:hidden; background:transparent;">
-  <div id="player" style="width:900px; height:461px;"></div>
-  <script>
-    window.addEventListener("load", () => {
-      const ruffle = window.RufflePlayer.newest();
-      const player = ruffle.createPlayer();
-      player.style.width = "900px";
-      player.style.height = "461px";
-      document.getElementById("player").appendChild(player);
-      player.load("simps_header.swf");
-    });
-  </script>
+
+  <embed src="simps_header.swf" width="900" height="461" wmode="transparent" type="application/x-shockwave-flash">
+
 </body>
 </html>
